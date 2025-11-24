@@ -1,0 +1,101 @@
+<div class="dashboard-container">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <h2>🎵 MusicGuard</h2>
+    </div>
+    <div class="navbar-user">
+      <span class="user-info">
+        <strong>{{ currentUser?.name }}</strong>
+        <span class="user-role">{{ currentUser?.role }}</span>
+      </span>
+      <button class="btn btn-secondary" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-content">
+    <div class="container">
+      <h1>Welcome to MusicGuard Dashboard</h1>
+      <p class="subtitle">Music Rights Management & Event Performance Validation System</p>
+
+      <div class="dashboard-grid">
+        <!-- Artist Dashboard -->
+        <div class="card" *ngIf="currentUser?.role === UserRole.ARTIST">
+          <h3>🎤 Artist Dashboard</h3>
+          <p>Manage your songs, track rights, and view royalties.</p>
+          <div class="card-actions">
+            <button class="btn btn-primary">My Songs</button>
+            <button class="btn btn-primary">Add New Song</button>
+          </div>
+        </div>
+
+        <!-- Rights Holder Dashboard -->
+        <div class="card" *ngIf="currentUser?.role === UserRole.RIGHTS_HOLDER">
+          <h3>📜 Rights Holder Dashboard</h3>
+          <p>Track your contributions and royalty earnings.</p>
+          <div class="card-actions">
+            <button class="btn btn-primary">View Royalties</button>
+            <button class="btn btn-primary">My Rights</button>
+          </div>
+        </div>
+
+        <!-- Organizer Dashboard -->
+        <div class="card" *ngIf="currentUser?.role === UserRole.ORGANIZER">
+          <h3>🎪 Event Organizer Dashboard</h3>
+          <p>Create events, manage setlists, and submit performance reports.</p>
+          <div class="card-actions">
+            <button class="btn btn-primary">My Events</button>
+            <button class="btn btn-primary">Create Event</button>
+          </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div class="card" *ngIf="currentUser?.role === UserRole.ADMIN">
+          <h3>⚙️ Admin Dashboard</h3>
+          <p>Approve songs, verify events, and manage system operations.</p>
+          <div class="card-actions">
+            <button class="btn btn-primary">Approve Songs</button>
+            <button class="btn btn-primary">Verify Events</button>
+            <button class="btn btn-primary">View Reports</button>
+          </div>
+        </div>
+
+        <!-- Legal Dashboard -->
+        <div class="card" *ngIf="currentUser?.role === UserRole.LEGAL">
+          <h3>⚖️ Legal Dashboard</h3>
+          <p>Review performance reports and manage royalty distributions.</p>
+          <div class="card-actions">
+            <button class="btn btn-primary">Performance Reports</button>
+            <button class="btn btn-primary">Calculate Royalties</button>
+          </div>
+        </div>
+
+        <!-- Common Cards -->
+        <div class="card">
+          <h3>📊 Recent Activity</h3>
+          <p>View recent system activities and updates.</p>
+          <ul class="activity-list">
+            <li>System initialized - Welcome to MusicGuard!</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>📈 Quick Stats</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value">0</span>
+              <span class="stat-label">Total Songs</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">0</span>
+              <span class="stat-label">Active Events</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">0</span>
+              <span class="stat-label">Pending Approvals</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
